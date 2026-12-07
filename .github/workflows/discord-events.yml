@@ -16,9 +16,13 @@ on:
     release:
         types: [published]
     workflow_run:
+        workflows:
+            - CI
+            - CodeQL Advanced
+            - Dependency review
+            - Website health
         types: [completed]
-    deployment_status:
-        types: [created]
+    deployment_status: {}
 
 permissions:
     contents: read
