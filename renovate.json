@@ -1,0 +1,95 @@
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"extends": ["config:recommended"],
+	"dependencyDashboard": {
+		"enabled": true
+	},
+	"timezone": "UTC",
+	"schedule": ["before 5am"],
+	"automerge": false,
+	"platformAutomerge": false,
+	"prConcurrentLimit": 5,
+	"prHourlyLimit": 2,
+	"vulnerabilityAlerts": {
+		"enabled": true,
+		"labels": ["security"]
+	},
+	"packageRules": [
+		{
+			"description": "Group non-major dependencies by workspace",
+			"matchUpdateTypes": ["patch", "minor"],
+			"matchFileNames": ["package.json"],
+			"groupName": "root patch and minor dependencies"
+		},
+		{
+			"matchUpdateTypes": ["patch", "minor"],
+			"matchFileNames": ["apps/blogs/package.json"],
+			"groupName": "blogs patch and minor dependencies"
+		},
+		{
+			"matchUpdateTypes": ["patch", "minor"],
+			"matchFileNames": ["apps/docs/package.json"],
+			"groupName": "docs patch and minor dependencies"
+		},
+		{
+			"matchUpdateTypes": ["patch", "minor"],
+			"matchFileNames": ["apps/portfolio/package.json"],
+			"groupName": "portfolio patch and minor dependencies"
+		},
+		{
+			"matchUpdateTypes": ["patch", "minor"],
+			"matchFileNames": ["packages/ui/package.json"],
+			"groupName": "UI package patch and minor dependencies"
+		},
+		{
+			"matchManagers": ["github-actions"],
+			"matchUpdateTypes": ["patch", "minor", "digest"],
+			"groupName": "GitHub Actions dependencies"
+		},
+		{
+			"description": "Group Astro, Tailwind CSS, and TypeScript framework updates by app",
+			"matchPackageNames": [
+				"astro",
+				"/^@astrojs\\//",
+				"tailwindcss",
+				"/^@tailwindcss\\//",
+				"typescript"
+			],
+			"matchFileNames": ["apps/blogs/package.json"],
+			"groupName": "blogs framework dependencies"
+		},
+		{
+			"matchPackageNames": [
+				"astro",
+				"/^@astrojs\\//",
+				"tailwindcss",
+				"/^@tailwindcss\\//",
+				"typescript"
+			],
+			"matchFileNames": ["apps/docs/package.json"],
+			"groupName": "docs framework dependencies"
+		},
+		{
+			"matchPackageNames": [
+				"astro",
+				"/^@astrojs\\//",
+				"tailwindcss",
+				"/^@tailwindcss\\//",
+				"typescript"
+			],
+			"matchFileNames": ["apps/portfolio/package.json"],
+			"groupName": "portfolio framework dependencies"
+		},
+		{
+			"matchPackageNames": [
+				"astro",
+				"/^@astrojs\\//",
+				"tailwindcss",
+				"/^@tailwindcss\\//",
+				"typescript"
+			],
+			"matchFileNames": ["packages/ui/package.json"],
+			"groupName": "UI package framework dependencies"
+		}
+	]
+}

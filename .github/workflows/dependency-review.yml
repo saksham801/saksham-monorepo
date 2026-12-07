@@ -1,0 +1,20 @@
+name: Dependency review
+
+on:
+    pull_request:
+        types: [opened, synchronize, reopened]
+
+permissions:
+    contents: read
+    pull-requests: read
+
+jobs:
+    review:
+        name: Check dependency vulnerabilities
+        runs-on: ubuntu-latest
+        steps:
+            - name: Review dependency changes
+              uses: actions/dependency-review-action@v4
+              with:
+                  fail-on-severity: high
+                  comment-summary-in-pr: never
