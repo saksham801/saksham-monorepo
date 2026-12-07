@@ -1,0 +1,58 @@
+name: Discord notifications
+
+on:
+    pull_request:
+        types: [opened, synchronize, reopened, closed]
+    pull_request_review:
+        types: [submitted]
+    pull_request_review_comment:
+        types: [created]
+    issues:
+        types: [opened, closed, reopened]
+    issue_comment:
+        types: [created]
+    push:
+        branches: [main]
+    release:
+        types: [published]
+    workflow_run:
+        types: [completed]
+    deployment_status:
+        types: [created]
+
+permissions:
+    contents: read
+
+concurrency:
+    group: discord-${{ github.event_name }}-${{ github.event.pull_request.number || github.event.issue.number || github.run_id }}
+    cancel-in-progress: false
+
+jobs:
+    notify:
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        name: Send Discord notification
+        runs-on: ubuntu-latest
+        steps:
+            - name: Check out trusted notification code
+              uses: actions/checkout@v4
+              with:
+                  ref: main
+                  persist-credentials: false
+            - name: Set up Bun
+              uses: oven-sh/setup-bun@v2
+              with:
+                  bun-version: 1.4.3
+            - name: Check notification code is available on main
+              id: notifier
+              run: |
+                  if [ -f .github/scripts/discord-notify.ts ]; then
+                    echo "available=true" >> "$GITHUB_OUTPUT"
+                  else
+                    echo "available=false" >> "$GITHUB_OUTPUT"
+                    echo "Notification code is not on main yet; skipping this bootstrap event."
+                  fi
+            - name: Send notification
+              if: steps.notifier.outputs.available == 'true'
+              env:
+                  DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+              run: bun .github/scripts/discord-notify.ts
