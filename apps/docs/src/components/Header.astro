@@ -11,10 +11,18 @@ const isCurrent = (href: string) =>
 	Astro.url.pathname === href || (href === "/docs/" && Astro.url.pathname.startsWith("/docs/"));
 ---
 
-<div class="docs-topline relative z-40 flex min-h-[2.1rem] items-center justify-between border-b border-white/[0.06] bg-[#090b0d] px-[max(5vw,calc((100vw-80rem)/2))] font-mono text-[9px] tracking-[0.12em] text-[#718189] max-[50rem]:hidden" aria-label="Site information">
-	<span>SAKSHAM.DUBEY <span class="mx-1 text-[#3b4b53]">/</span> ENGINEERING NOTES</span>
+<div
+	class="docs-topline relative z-40 flex min-h-[2.1rem] items-center justify-between border-b border-white/[0.06] bg-[#090b0d] px-[max(5vw,calc((100vw-80rem)/2))] font-mono text-[9px] tracking-[0.12em] text-[#718189] max-[50rem]:hidden"
+	aria-label="Site information"
+>
+	<span>
+		SAKSHAM.DUBEY <span class="mx-1 text-[#3b4b53]">/</span> ENGINEERING NOTES
+	</span>
 	<span class="flex items-center gap-2.5 rounded-full border border-white/[0.06] bg-white/[0.025] px-2.5 py-1 max-[36rem]:hidden">
-		<i class="size-1.5 rounded-full bg-[#a8ff60] shadow-[0_0_10px_rgba(168,255,96,0.7)]" aria-hidden="true"></i>
+		<i
+			class="size-1.5 rounded-full bg-[#a8ff60] shadow-[0_0_10px_rgba(168,255,96,0.7)]"
+			aria-hidden="true"
+		></i>
 		SYSTEMS ONLINE
 	</span>
 </div>
@@ -58,7 +66,13 @@ const isCurrent = (href: string) =>
 		))}
 		<details class="docs-menu relative">
 			<summary class="relative cursor-pointer list-none whitespace-nowrap rounded-xl border border-transparent px-3 py-2 font-mono text-[0.61rem] tracking-[0.09em] text-[#89989f] uppercase transition-[color,background-color,border-color] duration-200 hover:border-white/[0.07] hover:bg-white/[0.04] hover:text-[#c8ff91] [&::-webkit-details-marker]:hidden max-[59.375rem]:px-2.5">
-				Explore <span class="ml-1 inline-block text-[#a8ff60] transition-transform duration-200" aria-hidden="true">⌄</span>
+				Explore{" "}
+				<span
+					class="ml-1 inline-block text-[#a8ff60] transition-transform duration-200"
+					aria-hidden="true"
+				>
+					⌄
+				</span>
 			</summary>
 			<div class="docs-menu-panel absolute right-0 top-[calc(100%+0.65rem)] z-50 grid w-[min(38rem,calc(100vw-2rem))] grid-cols-2 gap-x-3 gap-y-3 rounded-2xl border border-white/[0.1] bg-[#0d1519]/95 p-4 shadow-[0_1.5rem_4rem_rgba(0,0,0,0.55)] backdrop-blur-2xl max-[50rem]:static max-[50rem]:w-full max-[50rem]:rounded-none max-[50rem]:border-x-0 max-[50rem]:border-b-0 max-[50rem]:border-t-[#26343b] max-[50rem]:bg-transparent max-[50rem]:p-2 max-[50rem]:shadow-none max-[50rem]:backdrop-blur-none max-[28rem]:grid-cols-1">
 				<div class="docs-menu-intro col-span-full flex items-center justify-between gap-4 border-b border-[#26343b] px-1 pb-3 max-[50rem]:hidden">
@@ -66,7 +80,9 @@ const isCurrent = (href: string) =>
 						<strong>DOCS INDEX</strong>
 						<p>Guides and references for practical engineering.</p>
 					</div>
-					<a href="/docs/" class="docs-menu-all">OPEN DOCS <span>↗</span></a>
+					<a href="/docs/" class="docs-menu-all">
+						OPEN DOCS <span>↗</span>
+					</a>
 				</div>
 				<div class="docs-menu-group">
 					<strong>GUIDES</strong>
@@ -78,20 +94,26 @@ const isCurrent = (href: string) =>
 					<a href="/docs/reference/jev-ai/">Jev AI</a>
 				</div>
 				<div class="docs-menu-group">
-					<strong><span>01</span> RUST</strong>
+					<strong>
+						<span>01</span> RUST
+					</strong>
 					<a href="/docs/languages/rust/">Overview</a>
 					<a href="/docs/languages/rust/ownership/">Ownership</a>
 					<a href="/docs/languages/rust/async/">Async</a>
 					<a href="/docs/languages/rust/tooling/">Tooling</a>
 				</div>
 				<div class="docs-menu-group">
-					<strong><span>02</span> C++</strong>
+					<strong>
+						<span>02</span> C++
+					</strong>
 					<a href="/docs/languages/cpp/">Overview</a>
 					<a href="/docs/languages/cpp/memory/">Memory</a>
 					<a href="/docs/languages/cpp/tooling/">Tooling</a>
 				</div>
 				<div class="docs-menu-group">
-					<strong><span>03</span> PYTHON</strong>
+					<strong>
+						<span>03</span> PYTHON
+					</strong>
 					<a href="/docs/languages/python/">Overview</a>
 					<a href="/docs/languages/python/packaging/">Packaging</a>
 					<a href="/docs/languages/python/tooling/">Tooling</a>
@@ -99,20 +121,27 @@ const isCurrent = (href: string) =>
 				<div class="docs-menu-group">
 					<strong>ELSEWHERE</strong>
 					<a href="/docs/terms/">Terms and conditions</a>
-					<a href="mailto:hello@sakshampy.in">Get in touch <span>↗</span></a>
+					<a href="mailto:hello@sakshampy.in">
+						Get in touch <span>↗</span>
+					</a>
 				</div>
 			</div>
 		</details>
 		<a href="mailto:hello@sakshampy.in" class="docs-mobile-contact">
 			<span>Have a project in mind?</span>
-			<strong>LET’S TALK <span aria-hidden="true">↗</span></strong>
+			<strong>
+				LET’S TALK <span aria-hidden="true">↗</span>
+			</strong>
 		</a>
 	</nav>
 	<a
 		href="mailto:hello@sakshampy.in"
 		class="hire-button whitespace-nowrap rounded-full border border-[#a8ff60]/25 bg-[#a8ff60]/[0.08] px-4 py-2.5 font-mono text-[0.6rem] tracking-[0.09em] text-[#dce7eb] no-underline uppercase shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-[color,background-color,border-color,box-shadow] duration-200 hover:border-[#a8ff60]/60 hover:bg-[#a8ff60]/[0.14] hover:text-[#c8ff91] hover:shadow-[0_0_24px_rgba(168,255,96,0.1)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a8ff60] max-[59.375rem]:hidden"
 	>
-		LET’S TALK <span class="text-[#a8ff60]" aria-hidden="true">↗</span>
+		LET’S TALK{" "}
+		<span class="text-[#a8ff60]" aria-hidden="true">
+			↗
+		</span>
 	</a>
 	<button
 		class="docs-menu-toggle hidden min-h-11 min-w-[4.8rem] items-center justify-center rounded-xl border border-white/[0.1] bg-white/[0.04] px-2 font-mono text-[0.6rem] tracking-[0.08em] text-[#c8ff91] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-[color,background-color,border-color] hover:border-[#a8ff60]/50 hover:bg-[#a8ff60]/[0.08] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a8ff60] max-[50rem]:inline-flex"
@@ -121,7 +150,11 @@ const isCurrent = (href: string) =>
 		aria-expanded="false"
 		aria-label="Open navigation"
 	>
-		<span class="docs-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+		<span class="docs-menu-icon" aria-hidden="true">
+			<i></i>
+			<i></i>
+			<i></i>
+		</span>
 		<span class="docs-menu-label">MENU</span>
 	</button>
 </div>
@@ -169,9 +202,9 @@ const isCurrent = (href: string) =>
 	button?.addEventListener("click", () =>
 		setMenuOpen(button.getAttribute("aria-expanded") !== "true"),
 	);
-	navigation?.querySelectorAll("a").forEach((link) =>
-		link.addEventListener("click", () => setMenuOpen(false)),
-	);
+	navigation
+		?.querySelectorAll("a")
+		.forEach((link) => link.addEventListener("click", () => setMenuOpen(false)));
 	document.addEventListener("keydown", (event) => {
 		if (event.key !== "Escape") return;
 		if (exploreMenu?.open) {
@@ -275,10 +308,8 @@ const isCurrent = (href: string) =>
 				grid-template-columns: minmax(0, 1fr) auto auto;
 				gap: 0.5rem;
 				min-height: 4.5rem;
-				padding-inline: max(1rem, env(safe-area-inset-left)) max(
-						1rem,
-						env(safe-area-inset-right)
-					);
+				padding-inline: max(1rem, env(safe-area-inset-left))
+					max(1rem, env(safe-area-inset-right));
 			}
 			.docs-header :global(.docs-search) {
 				flex: 0 0 auto;

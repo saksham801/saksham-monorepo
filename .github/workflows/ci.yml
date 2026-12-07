@@ -7,11 +7,15 @@ on:
             - "packages/**"
             - "package.json"
             - "bun.lock"
+            - "renovate.json"
             - "turbo.json"
             - "tsconfig.json"
             - "eslint.config.js"
             - ".oxlintrc.json"
             - ".oxfmtrc.json"
+            - ".github/scripts/**"
+            - ".github/workflows/**"
+            - "docs/devops/**"
             - ".github/workflows/ci.yml"
     push:
         branches:
@@ -21,11 +25,15 @@ on:
             - "packages/**"
             - "package.json"
             - "bun.lock"
+            - "renovate.json"
             - "turbo.json"
             - "tsconfig.json"
             - "eslint.config.js"
             - ".oxlintrc.json"
             - ".oxfmtrc.json"
+            - ".github/scripts/**"
+            - ".github/workflows/**"
+            - "docs/devops/**"
             - ".github/workflows/ci.yml"
 
 permissions:
@@ -58,4 +66,4 @@ jobs:
             - name: Install dependencies
               run: bun install --frozen-lockfile
             - name: Verify workspaces
-              run: bun run format:check && bunx turbo run lint typecheck build
+              run: bun run check
