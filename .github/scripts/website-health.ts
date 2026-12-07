@@ -26,7 +26,6 @@ export type HealthState = Record<string, ServiceCheck>;
 
 export const monitoredServices: MonitoredService[] = [
 	{ name: "Portfolio", url: "https://sakshampy.in" },
-	{ name: "Demo", url: "https://demo.sakshampy.in" },
 	{ name: "Blogs", url: "https://blogs.sakshampy.in" },
 ];
 
