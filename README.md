@@ -27,8 +27,6 @@ the Astro Cloudflare adapter does not emit the Build Output required by
 credentials and custom-domain/account settings remain managed by Cloudflare
 and are not stored here. `cf` requires Node.js 22.18+; Bun remains the package
 manager. To have pushes to the monorepo deploy these
-
-
 Workers automatically, connect each existing Worker to this same GitHub
 repository and configure its own root, build/deploy commands, production
 branch, and path filters. The full dashboard procedure and exact settings are
@@ -65,6 +63,10 @@ monorepo push.
 See [DEVELOPMENT.md](./DEVELOPMENT.md) for the complete guide to repository
 layout, editing application code/content, environment variables, local
 development, validation, Cloudflare dry runs, and deployment safety.
+
+GitHub Actions Discord notifications, website monitoring, Renovate, and
+dependency review setup are documented in
+[docs/devops/discord-control-centre.md](./docs/devops/discord-control-centre.md).
 
 ```bash
 bun install
