@@ -1,0 +1,56 @@
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"extends": ["config:recommended"],
+	"dependencyDashboard": true,
+	"timezone": "UTC",
+	"schedule": ["before 5am on monday"],
+	"automerge": false,
+	"platformAutomerge": false,
+	"packageRules": [
+		{
+			"description": "Group Astro, Tailwind CSS, and TypeScript framework updates by app",
+			"matchPackageNames": [
+				"astro",
+				"/^@astrojs\\//",
+				"tailwindcss",
+				"/^@tailwindcss\\//",
+				"typescript"
+			],
+			"matchFileNames": ["apps/blogs/package.json"],
+			"groupName": "blogs framework dependencies"
+		},
+		{
+			"matchPackageNames": [
+				"astro",
+				"/^@astrojs\\//",
+				"tailwindcss",
+				"/^@tailwindcss\\//",
+				"typescript"
+			],
+			"matchFileNames": ["apps/docs/package.json"],
+			"groupName": "docs framework dependencies"
+		},
+		{
+			"matchPackageNames": [
+				"astro",
+				"/^@astrojs\\//",
+				"tailwindcss",
+				"/^@tailwindcss\\//",
+				"typescript"
+			],
+			"matchFileNames": ["apps/portfolio/package.json"],
+			"groupName": "portfolio framework dependencies"
+		},
+		{
+			"matchPackageNames": [
+				"astro",
+				"/^@astrojs\\//",
+				"tailwindcss",
+				"/^@tailwindcss\\//",
+				"typescript"
+			],
+			"matchFileNames": ["packages/ui/package.json"],
+			"groupName": "UI package framework dependencies"
+		}
+	]
+}
